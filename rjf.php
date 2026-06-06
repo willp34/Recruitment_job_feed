@@ -8,6 +8,22 @@
 //Will never find xml file in plug-in folder
 
 if (!defined('ABSPATH')) exit;
+
+add_action('init', 'jxf_register_jobs_cpt');
+
+function jxf_register_jobs_cpt() {
+    register_post_type('job', [
+        'labels' => [
+            'name' => 'Jobs',
+            'singular_name' => 'Job'
+        ],
+        'public' => true,
+        'has_archive' => true,
+        'rewrite' => ['slug' => 'jobs'],
+        'supports' => ['title', 'editor'],
+    ]);
+}
+
 // Register shortcode
 add_shortcode('jobs_feed', 'jxf_display_jobs');
 
@@ -17,13 +33,28 @@ function jxf_display_jobs($atts) {
         return '<p>No XML feed URL provided.</p>';
 
     }
-    $xml_file = plugin_dir_path(__FILE__) . 'jobs.xml';
 
-    if (!file_exists($xml_file)) {
-        return '<p>XML file not found in plugin folder.</p>';
+    if (filter_var($atts['url'], FILTER_VALIDATE_URL)) {
+        // Remote XML
+        $response = wp_remote_get($atts['url']);
+
+        if (is_wp_error($response)) {
+            return '<p>Failed to fetch jobs.</p>';
+        }
+
+        $body = wp_remote_retrieve_body($response);
+
+    } else {
+        // Local XML
+        $xml_file = plugin_dir_path(__FILE__) . $atts['url'];
+
+        if (!file_exists($xml_file)) {
+            return '<p>Local XML file not found.</p>';
+        }
+
+        $body = file_get_contents($xml_file);
     }
 
-    $body = file_get_contents($xml_file);
     if (empty($body)) {
         return '<p>No data found.</p>';
 
@@ -43,6 +74,19 @@ function jxf_display_jobs($atts) {
         $company = esc_html((string)$vacancy->Company);
         $location = esc_html((string)$vacancy->Location);
         $link = esc_url((string)$vacancy->Url);
+        $description = (string)$vacancy->Description;
+        // insert into post job
+        wp_insert_post([
+            'post_type' => 'job',
+            'post_title' => $title,
+            'post_content' => $description,
+            'post_status' => 'publish',
+            'meta_input' => [
+                'company' => $company,
+                'location' => $location,
+            ]
+        ]);
+
         $output .= " <div class='job-item'>
         <h3><a href='{$link}' target='_blank'>{$title}</a></h3>
         <p><strong>{$company}</strong> - {$location}</p>
