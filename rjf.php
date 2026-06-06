@@ -85,7 +85,7 @@ function jxf_display_jobs($atts) {
             $quid = (string) $job->link;
         }
 
-       $existing = find_existing($quid);
+       $existing = find_existing(md5($quid));
 
         if($existing){
             continue;
