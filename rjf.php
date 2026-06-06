@@ -37,10 +37,65 @@ function jxf_display_jobs($atts) {
         return '<p>No XML feed URL provided.</p>';
 
     }
+    import_jobs($atts['url']);
 
-    if (filter_var($atts['url'], FILTER_VALIDATE_URL)) {
+
+
+
+
+
+    return display_jobs();
+
+}
+
+/**
+ * Display jobs
+ */
+
+function display_jobs(){
+
+    $jobs = get_posts([
+        'post_type' => 'job',
+        'posts_per_page' => 10
+    ]);
+
+    $number_of_jobs = wp_count_posts('job')->publish;
+    $output  = "<div class='jobs-feed' >
+    <p>Number of jobs found:(  {$number_of_jobs} )</p>";
+
+
+    foreach ($jobs as $job) {
+
+        $output .= "<div class='job-item'>";
+        $output .= "<h3>" . esc_html($job->post_title) . "</h3>";
+        $output .= "<div>" . wp_kses_post($job->post_content) . "</div>";
+
+        // example meta fields
+        $output .= "<p><strong>Location:</strong> " . esc_html(get_post_meta($job->ID, 'location', true)) . "</p>";
+        $output .= "<p><strong>Salary:</strong> " . esc_html(get_post_meta($job->ID, 'salary', true)) . "</p>";
+        $output .= "<p><strong>Department:</strong> " . esc_html(get_post_meta($job->ID, 'department', true)) . "</p>";
+
+        $output .= "<p><strong>Industry:</strong> " . esc_html(get_post_meta($job->ID, 'industry', true)) . "</p>";
+
+        $output .= "<p><strong> Job Type:</strong> " . esc_html(get_post_meta($job->ID, 'jobType', true)) . "</p>";
+
+        $output .= "</div>";
+
+    }
+
+    $output .= '</div>';
+
+    return $output;
+}
+/**
+ * Impprt job
+ */
+
+function import_jobs($xml_url){
+
+    if (filter_var($xml_url, FILTER_VALIDATE_URL)) {
         // Remote XML
-        $response = wp_remote_get($atts['url']);
+        $response = wp_remote_get($xml_url);
 
         if (is_wp_error($response)) {
             return '<p>Failed to fetch jobs.</p>';
@@ -50,7 +105,7 @@ function jxf_display_jobs($atts) {
 
     } else {
         // Local XML
-        $xml_file = plugin_dir_path(__FILE__) . $atts['url'];
+        $xml_file = plugin_dir_path(__FILE__) . $xml_url;
 
         if (!file_exists($xml_file)) {
             return '<p>Local XML file not found.</p>';
@@ -71,7 +126,7 @@ function jxf_display_jobs($atts) {
         return '<p>Invalid XML format.</p>';
 
     }
-    $output = '<div class="jobs-feed">';
+
     foreach ($xml->channel->item as $job) {
         $vacancy = $job->content->Vacancy;
 
@@ -85,7 +140,7 @@ function jxf_display_jobs($atts) {
             $quid = (string) $job->link;
         }
 
-       $existing = find_existing(md5($quid));
+        $existing = find_existing(md5($quid));
 
         if($existing){
             continue;
@@ -96,6 +151,10 @@ function jxf_display_jobs($atts) {
         $location = esc_html((string)$vacancy->Location);
         $link = esc_url((string)$vacancy->Url);
         $description = (string)$vacancy->Description;
+        $salary = (string)$vacancy->Salary;
+        $industry = (string)$vacancy->Industries;
+        $jobType = (string)$vacancy->JobTypes;
+        $department = (string)$vacancy->Department;
         // insert into post job
         wp_insert_post([
             'post_type' => 'job',
@@ -104,23 +163,18 @@ function jxf_display_jobs($atts) {
             'post_status' => 'publish',
             'meta_input' => [
                 'company' => $company,
+                'salary' => $salary ,
                 'location' => $location,
+                'industry' => $industry,
+                'department' => $department,
+                'jobType' => $jobType,
                 'job_hash' => md5($quid)
             ]
         ]);
-
-        $output .= " <div class='job-item'>
-        <h3><a href='{$link}' target='_blank'>{$title}</a></h3>
-        <p><strong>{$company}</strong> - {$location}</p>
-        </div> ";
-
     }
-    $output .= '</div>';
-    return $output;
+
 
 }
-
-
 
 
 /**
