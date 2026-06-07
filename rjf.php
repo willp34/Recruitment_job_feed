@@ -19,11 +19,25 @@ class recruitment_job_feed {
 
         // initialise on page load
         add_action('init', [$this,'jxf_register_jobs_cpt']);
+      //add css
+        add_action('wp_enqueue_scripts', [$this, 'add_my_css']);
+
         // Register shortcode
         add_shortcode('jobs_feed', [$this,'jxf_display_jobs']);
 
     }
+    /**
+     * Add css files
+     */
+    public function add_my_css() {
 
+            wp_enqueue_style(
+                'rjf-job-feed-style',
+                plugin_dir_url(__FILE__) . 'assets/styles/job_feed.css',
+                [],
+                '1.0'
+            );
+        }
     /**
      * deactivate plugin
      */
