@@ -156,7 +156,7 @@ class recruitment_job_feed {
         libxml_use_internal_errors(true);
         $xml = simplexml_load_string($body);
         if (!$xml) {
-            return '<p>Invalid XML format.</p>';
+            return $this->xmlErrors_in_File();
 
         }
 
@@ -210,6 +210,7 @@ class recruitment_job_feed {
     }
 
 
+
     private function  find_existing($hash){
         $posts = get_posts([
             'post_type'  => 'job',
@@ -220,6 +221,31 @@ class recruitment_job_feed {
         ]);
 
         return $posts ? $posts[0] : false;
+    }
+
+    private function xmlErrors_in_File(){
+        $xml_errors = libxml_get_errors();
+        $error_messages = [];
+        $outputErrors = "<div class='job-feed-error'>";
+        $outputErrors .= "<strong>Invalid XML feed detected:</strong><br>"; $outputErrors .="<details><summary>Technical details</summary>" ; foreach($xml_errors as $error){
+            $outputErrors .= "Line {$error->line}: ". esc_html($error->message) . "<br />";
+            $error_messages[] = "Line {$error->line}: ". esc_html($error->message) ;
+
+        }
+        $outputErrors .= "</details>" ;
+        $outputErrors .= "</div>";
+        //$error_json = json_encode($error_messages);
+        libxml_clear_errors();
+        set_transient('job_feed_storage', $error_messages, 60) ;
+        // 60 seconds
+        /* i f(!empty($error_messa*ges)){
+         * wp_enqueue_script( 'job-feed-errors', plugin_dir_url(__FILE__) . 'assets/js/feed-errors.js', [], '1.0', true );
+         * // Pass PHP → JS wp_localize_script( 'job-feed-errors', 'jobFeedErrors', $error_messages );
+
+    }*/
+        $errorDisplay = "<div class='job-feed-error'> <strong>Invalid XML feed detected.</strong> </div>";
+        return $errorDisplay;
+
     }
 }
 
