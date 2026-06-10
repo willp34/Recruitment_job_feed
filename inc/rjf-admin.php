@@ -48,7 +48,7 @@ class RJF_Admin{
 
                // $fetch = $feedManager->process_feed();
                 // add admin Notices
-                $this->import_jobs($Fetch_url);
+                $this->rjf_fetch_and_process_feed($Fetch_url);
                 echo "<div class='notice notice-success'><p>Feed tested</p> </div>";
 
             }
@@ -89,7 +89,7 @@ class RJF_Admin{
      * Impprt job
      */
 
-    private function import_jobs($xml_url){
+    private function rjf_fetch_and_process_feed($xml_url){
 
         if (filter_var($xml_url, FILTER_VALIDATE_URL)) {
             // Remote XML
