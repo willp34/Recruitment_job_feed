@@ -1,0 +1,88 @@
+<?php
+
+class RJF_Admin{
+
+    public function __construct(){
+        add_action('admin_menu', array($this, 'register_menu'));
+
+    }
+
+    //  menu functionality
+    public function register_menu(){
+
+        add_menu_page(
+            'Job Feed Settings',
+            'Job Feed',
+            'manage_options',
+            'job-feed-settings',
+            [$this, 'render_settings_page']
+        ) ;
+    }
+
+
+    public  function render_settings_page(){
+        // Handle form submission FIRST
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            // Verify nonce
+            if (!isset($_POST['rjf_nonce']) || !wp_verify_nonce($_POST['rjf_nonce'], 'rjf_save_settings')) {
+                return;
+            }
+            // Save settings
+            if (isset($_POST['save_feed'])) {
+                update_option('rjf_feed_url', sanitize_textarea_field($_POST['feed_url']));
+
+                // ✅ Checkbox handling
+                $checked = isset($_POST['feed_ck_folder']) ? '1' : '0';
+                update_option('rjf_feed_ck_folder', $checked);
+                echo "<div class='notice notice-success'><p>Settings saved</p></div>";
+            }
+            // Test feed
+            if (isset($_POST['test_feed'])) {
+
+
+                if(isset($_POST['feed_ck_folder'])){
+                    echo "<div class='notice notice-success'><p>Test files are stored in plug-in folder </p></div>";
+
+                }
+                $Fetch_url = sanitize_text_field($_POST['feed_url']);
+
+               // $fetch = $feedManager->process_feed();
+                // add admin Notices
+                $fetch_and_process = new RJF_Feed_Service();
+                $fetch_and_process->run($Fetch_url);
+                echo "<div class='notice notice-success'><p>Feed tested</p> </div>";
+
+            }
+        }
+        $feed_url = get_option('rjf_feed_url') ;
+        $checked = get_option('rjf_feed_ck_folder') ;
+      ?>
+      <div class="wrap">
+      <h1>Job Feed Settings</h1>
+
+      <form method="post">
+      <?php wp_nonce_field('rjf_save_settings', 'rjf_nonce'); ?>
+      <p class="description">
+      Enter one feed URL per line.
+      Supports XML and JSON feeds.
+      </p>
+      <textarea type="text" name="feed_url" rows="8" cols="50" >
+      <?php echo esc_textarea($feed_url);?>
+      </textarea>
+      <label>
+      <input type="checkbox"
+      name="feed_ck_folder"
+      value="1"
+      <?php checked($checked, '1'); ?> />
+      Are files in folder?
+      </label>
+
+      <button type="submit" name="save_feed">Save</button>
+      <button type="submit" name="test_feed">Test Feed</button>
+      </form>
+      </div>
+      <?php
+
+    }
+
+}
