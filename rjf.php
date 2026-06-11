@@ -72,55 +72,6 @@ class recruitment_job_feed {
         ]);
     }
 
-<<<<<<< HEAD
-    /**
-    * Impprt job
-    */
-=======
-        }
-        return $this->display_jobs();
-
-    }
-    /**
-    * Display jobs
-    */
-
-    private function display_jobs(){
-
-        $jobs = get_posts([
-            'post_type' => 'job',
-            'posts_per_page' => 10
-        ]);
-
-        $number_of_jobs = wp_count_posts('job')->publish;
-        $output  = "<div class='jobs-feed' >
-        <p>Number of jobs found:(  {$number_of_jobs} )</p>";
-
-
-        foreach ($jobs as $job) {
-
-            $output .= "<div class='job-item'>";
-            $output .= "<h3>" . esc_html($job->post_title) . "</h3>";
-            $output .= "<div>" . wp_kses_post($job->post_content) . "</div>";
-
-            // example meta fields
-            $output .= "<p><strong>Location:</strong> " . esc_html(get_post_meta($job->ID, 'location', true)) . "</p>";
-            $output .= "<p><strong>Salary:</strong> " . esc_html(get_post_meta($job->ID, 'salary', true)) . "</p>";
-            $output .= "<p><strong>Department:</strong> " . esc_html(get_post_meta($job->ID, 'department', true)) . "</p>";
-
-            $output .= "<p><strong>Industry:</strong> " . esc_html(get_post_meta($job->ID, 'industry', true)) . "</p>";
-
-            $output .= "<p><strong> Job Type:</strong> " . esc_html(get_post_meta($job->ID, 'jobType', true)) . "</p>";
-
-            $output .= "</div>";
-            return $output;
-        }
-
-        $output .= '</div>';
-
-        return $output;
-    }
->>>>>>> Jobfeed_Service+process
 
 }
 
