@@ -8,6 +8,8 @@
 //Will never find xml file in plug-in folder
 
 require_once __DIR__. '/inc/rjf-admin.php';
+require_once __DIR__. '/inc/rjf-feed-service.php';
+require_once __DIR__. '/inc/rjf-job-processor.php';
 
 if (!defined('ABSPATH')) exit;
 
