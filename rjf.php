@@ -8,8 +8,29 @@
 //Will never find xml file in plug-in folder
 
 require_once __DIR__. '/inc/rjf-admin.php';
-require_once __DIR__. '/inc/rjf-feed-service.php';
-require_once __DIR__. '/inc/rjf-job-processor.php';
+
+
+
+//abstraction load intefaces
+require_once __DIR__. '/inc/abstraction/rjf-data-source.php';
+require_once __DIR__. '/inc/abstraction/rjf-local-source.php';
+require_once __DIR__. '/inc/abstraction/rjf-remote-source.php';
+
+// parsers
+
+require_once __DIR__. '/inc/rjf-json-parser.php';
+require_once __DIR__. '/inc/rjf-xml-parser.php';
+
+
+//insert functions
+
+
+require_once __DIR__. '/inc/rjf-job-inserter.php';
+
+// Data Handler
+
+require_once __DIR__. '/inc/rjf-data-handler.php';
+
 
 if (!defined('ABSPATH')) exit;
 
