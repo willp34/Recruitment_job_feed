@@ -48,8 +48,11 @@ class RJF_Admin{
 
                // $fetch = $feedManager->process_feed();
                 // add admin Notices
-                $fetch_and_process = new RJF_Feed_Service();
-                $fetch_and_process->run($Fetch_url);
+                $fetch_and_process = new RJF_Data_Handler();
+                $jobs =$fetch_and_process->fetch(plugin_dir_path(__DIR__)."job_roles/".$Fetch_url);
+
+                $process_feed = new Job_Inserter();
+                $process_feed->insert($jobs);
                 echo "<div class='notice notice-success'><p>Feed tested</p> </div>";
 
             }
