@@ -31,6 +31,16 @@ require_once __DIR__. '/inc/rjf-job-inserter.php';
 
 require_once __DIR__. '/inc/rjf-data-handler.php';
 
+// Feed Manager
+require_once __DIR__. '/inc/rjf-feed-manager.php';
+
+///Error  Handler
+require_once __DIR__. '/inc/rjf-error-handler.php';
+
+
+//Logger
+require_once __DIR__. '/inc/rjf-logger.php';
+
 
 if (!defined('ABSPATH')) exit;
 
