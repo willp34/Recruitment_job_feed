@@ -21,6 +21,7 @@ class RJF_Admin{
 
 
     public  function render_settings_page(){
+
         // Handle form submission FIRST
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // Verify nonce
@@ -29,11 +30,21 @@ class RJF_Admin{
             }
             // Save settings
             if (isset($_POST['save_feed'])) {
-                update_option('rjf_feed_url', sanitize_textarea_field($_POST['feed_url']));
 
                 // ✅ Checkbox handling
                 $checked = isset($_POST['feed_ck_folder']) ? '1' : '0';
-                update_option('rjf_feed_ck_folder', $checked);
+
+                $settings = [
+                    'feed_url'       => sanitize_textarea_field($_POST['feed_url']),
+                    'feed_ck_folder' => $checked,
+                ];
+
+                update_option('rjf_settings', $settings);
+
+
+              //  update_option('rjf_feed_url', sanitize_textarea_field($_POST['feed_url']));
+
+                //update_option('rjf_feed_ck_folder', $checked);
                 echo "<div class='notice notice-success'><p>Settings saved</p></div>";
             }
             // Test feed
@@ -49,17 +60,21 @@ class RJF_Admin{
                // $fetch = $feedManager->process_feed();
                 // add admin Notices
 
-                $feedManager =new RJF_Feed_Manager([
-                    'type'  => isset($_POST['feed_ck_folder']) ? 'local' : 'remote',
-                                                   'feeds' => $_POST['feed_url'] ?? '',
+                $settings = get_option('rjf_settings', []);
+
+                $feedManager = new RJF_Feed_Manager([
+                    'type'  => !empty($settings['feed_ck_folder']) ? 'local' : 'remote',
+                                                    'feeds' => $settings['feed_url'] ?? '',
                 ]);
                 $fetch = $feedManager->process_feed();
 
                 echo "<div class='notice notice-success'><p>Feed tested</p> {$fetch} </div>";
             }
         }
-        $feed_url = get_option('rjf_feed_url') ;
-        $checked = get_option('rjf_feed_ck_folder') ;
+        $settings = get_option('rjf_settings', []);
+
+        $feed_url = $settings['feed_url'] ?? '';
+        $checked  = $settings['feed_ck_folder'];
       ?>
       <div class="wrap">
       <h1>Job Feed Settings</h1>
