@@ -11,6 +11,7 @@ class RJF_Feed_Manager {
         $this->config = wp_parse_args($config,[
             'type' => 'remote',
             'feeds' =>'',
+            'batch' => 50
         ]);
     }
 
