@@ -18,18 +18,28 @@ class RJF_Feed_Manager {
 
         $output = "";
         $jobBatch =[] ;
-        if($this->config['type'] ==='local'){
-            $output .= "<p>Local</p>";
-            $output .= $this->fetch_local_source($jobBatch);
-        }
-        ///Remote
-        else{
-            $output .= "<p>Remote </p>";
-            $output .= $this->fetch_remote_source($jobBatch);
+        switch($this->config['type']){
+
+            case "local":
+                $output .= "<p>Local</p>";
+                $output .= $this->fetch_local_source($jobBatch);
+                break;
+            case "remote":
+                $output .= "<p>Remote </p>";
+                $output .= $this->fetch_remote_source($jobBatch);
+                break;
+            default:
+                $output .= "<p>Local</p>";
+                $output .= $this->fetch_local_source($jobBatch);
+                break;
 
         }
 
+        // Batch sizes
 
+        $batch_size =  $this->config['batch_size'];
+
+        $jobBatch = array_splice($jobBatch, 0 , $batch_size);
         // Insert jobs
         if(!empty($jobBatch)){
             foreach($jobBatch as $jobs){
