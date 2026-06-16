@@ -2,12 +2,21 @@
 
 class Remote_Source implements Data_Source_Interface {
 
-    public function get($url){
+    public function get($settings){
 
-        $response = wp_remote_get($url, [
+        $headers = [
+            'Accept' => 'application/json, application/xml, text/xml;q=0.9, */*;q=0.8',
+        ];
+
+        $bearerToken = $settings['auuth_token'];
+        if (!empty($bearerToken)) {
+            $headers['Authorization'] = 'Bearer ' . $bearerToken;
+        }
+        $response = wp_remote_get($settings["endpoint"], [
             'timeout' => 15,
             'redirection' => 5,
             'sslverify' => true,
+            'headers' => $headers
         ]);
 
         $status = wp_remote_retrieve_response_code($response);

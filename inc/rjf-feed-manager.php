@@ -11,7 +11,9 @@ class RJF_Feed_Manager {
         $this->config = wp_parse_args($config,[
             'type' => 'remote',
             'feeds' =>'',
-            'batch' => 50
+            'batch_size' => 50 ,
+            'endpoint' => '' ,
+            'auuth_token' => null
         ]);
     }
 
@@ -53,6 +55,19 @@ class RJF_Feed_Manager {
 
     }
 
+    private function fetch_api_source(&$batch){
+        $output="";
+        $handler = new RJF_Data_Handler();
+        $data = $handler->fetch($this->config);
+        $feed =$this->config["endpoint"] ?? 'unknown';
+        if(!empty($data)){
+            $batch[$feed] = $data;
+        }
+        else{
+            $output .= "<p>Feed {$feed} failed to process</p>" ;
+        }
+
+    }
     private function fetch_remote_source(&$batch){
         $output = "";
         if(empty($this->config['feeds']) ){

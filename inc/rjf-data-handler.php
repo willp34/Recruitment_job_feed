@@ -8,14 +8,20 @@ class RJF_Data_Handler {
 
     }
 
-    public function fetch($path){
-        $source = $this->resolve_source($path);
+    public function fetch($config){
+
+        if(is_array($config)){
+            $endpoint = $config["endpoint"];
+        }else{
+            $endpoint = $config ;
+        }
+        $source = $this->resolve_source($endpoint);
         if(!$source) return null;
 
-        $result = $source->get($path);
+        $result = $source->get($endpoint);
 
         if(!$result) return  null;
-        $type = $source->get_Type($path,$result["headers"]);
+        $type = $source->get_Type($endpoint,$result["headers"]);
         $parser = $this->resolve_parser($type);
 
         return $parser ? $parser->parse($result["body"]):null;
