@@ -8,9 +8,11 @@ class Remote_Source implements Data_Source_Interface {
             'Accept' => 'application/json, application/xml, text/xml;q=0.9, */*;q=0.8',
         ];
 
-        $bearerToken = $settings['auuth_token'];
-        if (!empty($bearerToken)) {
-            $headers['Authorization'] = 'Bearer ' . $bearerToken;
+        if(isset($settings['auth_token'])){
+            $bearerToken = $settings['auth_token'];
+            if (!empty($bearerToken)) {
+                $headers['Authorization'] = 'Bearer ' . $bearerToken;
+            }
         }
         $response = wp_remote_get($settings["endpoint"], [
             'timeout' => 15,

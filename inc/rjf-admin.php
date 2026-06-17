@@ -55,7 +55,21 @@ class RJF_Admin{
                     echo "<div class='notice notice-success'><p>Test files are stored in plug-in folder </p></div>";
 
                 }
-                $Fetch_url = sanitize_text_field($_POST['feed_url']);
+
+
+                $api_endpoints = $_POST['feed_jobs'];
+
+                $settings = get_option('rjf_settings', []);
+                foreach($api_endpoints as $endpoint){
+
+                    $feedManager = new RJF_Feed_Manager([
+                        'type'  =>  'api' ,
+                        'endpoint' => $endpoint,
+                    ]);
+                    $fetch = $feedManager->process_feed();
+                }
+
+                /* Fetch_url = sanitize_text_field($_POST['feed_url']);
 
                // $fetch = $feedManager->process_feed();
                 // add admin Notices
@@ -66,7 +80,7 @@ class RJF_Admin{
                     'type'  => !empty($settings['feed_ck_folder']) ? 'local' : 'remote',
                                                     'feeds' => $settings['feed_url'] ?? '',
                 ]);
-                $fetch = $feedManager->process_feed();
+                $fetch = $feedManager->process_feed(); */
 
                 echo "<div class='notice notice-success'><p>Feed tested</p> {$fetch} </div>";
             }
@@ -88,7 +102,69 @@ class RJF_Admin{
       <textarea type="text" name="feed_url" rows="8" cols="50" >
       <?php echo esc_textarea($feed_url);?>
       </textarea>
+      <p>
+        <label>
+        <input type="checkbox"
+        name="feed_jobs[]"
+        value="https://www.lekka-media.co.uk/job_roles/jobs.xml"
+        <?php checked($checked, '1'); ?> />
+        jobs.xml
+        </label>
+        </p>
+        <p>
+            <label>
+            <input type="checkbox"
+            name="feed_jobs[]"
+            value="https://www.lekka-media.co.uk/job_roles/jobs-testdata-1-malformed.xml"
+            />
+            job-testdata-1-malformed.xml
+            </label>
+        </p>
+        <p>
+            <label>
+            <input type="checkbox"
+            name="feed_jobs[]"
+            value="https://www.lekka-media.co.uk/job_roles/job-testdata-1.xml"
+            />
+            job-testdata-1.xml
+            </label>
+    </p>
+    <p>
       <label>
+      <input type="checkbox"
+      name="feed_jobs[]"
+      value="https://www.lekka-media.co.uk/job_roles/job-testdata-1-semi.xml"
+      />
+      job-testdata-1-semi.xml
+      </label>
+    </p>
+    <p>
+            <label>
+            <input type="checkbox"
+            name="feed_jobs[]"
+            value="https://www.lekka-media.co.uk/job_roles/job-testdata-1.json"
+            />
+            job-testdata-1.json
+            </label>
+        </p>
+    <p>
+            <label>
+            <input type="checkbox"
+            name="feed_jobs[]"
+            value="https://www.lekka-media.co.uk/job_roles/job-random.json"
+            />
+            job-random.json
+            </label>
+        </p>
+    <p>
+        <label>
+        <input type="checkbox"
+        name="feed_jobs[]"
+        value="https://www.lekka-media.co.uk/job_roles/job-meanigful-10.json"
+        />
+        job-meaningful-10.json
+        </label>
+      </p>
       <input type="checkbox"
       name="feed_ck_folder"
       value="1"

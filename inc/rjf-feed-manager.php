@@ -31,6 +31,10 @@ class RJF_Feed_Manager {
                 $output .= "<p>Remote </p>";
                 $output .= $this->fetch_remote_source($jobBatch);
                 break;
+            case "api":
+                $output .= "<p>Remote API Sources</p>";
+                $output .= $this->fetch_api_source($jobBatch);
+                break;
             default:
                 $output .= "<p>Local</p>";
                 $output .= $this->fetch_local_source($jobBatch);
