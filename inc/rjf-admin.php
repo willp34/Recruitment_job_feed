@@ -56,18 +56,28 @@ class RJF_Admin{
 
                 }
 
-
-                $api_endpoints = $_POST['feed_jobs'];
-
                 $settings = get_option('rjf_settings', []);
-                foreach($api_endpoints as $endpoint){
+                if(isset($_POST['feed_jobs'])){
+                    $api_endpoints = $_POST['feed_jobs'];
 
-                    $feedManager = new RJF_Feed_Manager([
-                        'type'  =>  'api' ,
-                        'endpoint' => $endpoint,
-                    ]);
-                    $fetch = $feedManager->process_feed();
+                    foreach($api_endpoints as $endpoint){
+                        $feedManager = new RJF_Feed_Manager([
+                            'type'  =>  'api' ,
+                            'endpoint' => $endpoint,
+                        ]);
+                        $fetch = $feedManager->process_feed();
+                    }
+
+                }else{
+                        $feedManager = new RJF_Feed_Manager([
+                                'type'  =>'local'
+                            ]);
+                        $fetch = $feedManager->process_feed();
+
                 }
+
+
+
 
                 /* Fetch_url = sanitize_text_field($_POST['feed_url']);
 
@@ -76,11 +86,7 @@ class RJF_Admin{
 
                 $settings = get_option('rjf_settings', []);
 
-                $feedManager = new RJF_Feed_Manager([
-                    'type'  => !empty($settings['feed_ck_folder']) ? 'local' : 'remote',
-                                                    'feeds' => $settings['feed_url'] ?? '',
-                ]);
-                $fetch = $feedManager->process_feed(); */
+                 */
 
                 echo "<div class='notice notice-success'><p>Feed tested</p> {$fetch} </div>";
             }

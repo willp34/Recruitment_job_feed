@@ -2,12 +2,12 @@
 
 class Local_source implements Data_Source_Interface{
 
-    public function get($path){
+    public function get($settings){
 
-        if(!file_exists($path) )    return null ;
+        if(!file_exists($settings["endpoint"]) )    return null ;
 
         return [
-            'body' =>file_get_contents($path),
+            'body' =>file_get_contents($settings["endpoint"]),
             'headers' =>null
         ];
     }

@@ -109,7 +109,10 @@ class RJF_Feed_Manager {
             if ($jobFile === '.' || $jobFile === '..') continue;
 
             $handler = new RJF_Data_Handler();
-            $data = $handler->fetch($directory_of_jobs.$jobFile);
+            $settings = array(
+                "endpoint" => $directory_of_jobs.$jobFile
+            ) ;
+            $data = $handler->fetch($settings);
 
 
             if(empty($data["Errors"])){
