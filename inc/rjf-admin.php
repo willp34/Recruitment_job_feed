@@ -166,7 +166,7 @@ class RJF_Admin{
         <label>
         <input type="checkbox"
         name="feed_jobs[]"
-        value="https://www.lekka-media.co.uk/job_roles/job-meanigful-10.json"
+        value="https://www.lekka-media.co.uk/job_roles/job-meaningful-10.json"
         />
         job-meaningful-10.json
         </label>

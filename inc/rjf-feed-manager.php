@@ -13,7 +13,8 @@ class RJF_Feed_Manager {
             'feeds' =>'',
             'batch_size' => 50 ,
             'endpoint' => '' ,
-            'auuth_token' => null
+            'auuth_token' => null ,
+            'provider'=> null
         ]);
     }
 

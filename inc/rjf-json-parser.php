@@ -6,7 +6,7 @@ class Json_Parser {
 
     }
 
-    public function parse($jsonString){
+    public function parse($jsonString, $provider){
         $data = json_decode($jsonString,true);
 
         if( !$data) return [];
@@ -19,17 +19,15 @@ class Json_Parser {
        // $jobs =$jobs["content"];
 
 
+        $items = $provider->Json_parser($data);
 
-        foreach($data as $content){
+        /*(foreach($data as $content){
           $job= $content["content"]["Vacancy"];
-
-
           $quid = $job["Id"];
           // Build safe unique ID
           if (empty($quid)) {
               $quid = (string) $content["guid"];
           }
-
           if (empty($quid)) {
               $quid = (string) $content["link"];
           }
@@ -44,9 +42,11 @@ class Json_Parser {
                 'hashValue' => md5($quid),
                 'Id' => $quid,
             ];
-        }
+        }   */
      //   $JSonResults["Errors"] = "<p>JSON</p>";
         $JSonResults["data"] = $items;
         return $items ;
     }
+
+
 }
