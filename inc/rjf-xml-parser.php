@@ -10,7 +10,6 @@ class Xml_parser {
 
         if(!$xmlData)  return [];
 
-
         // Always clear after successful parse too
         if($xmlData["xml"] === false){
             $this->xmlErrors_in_File($xmlData["errors"] );
@@ -35,6 +34,7 @@ class Xml_parser {
             // continue processing
             $logger = new RJF_Logger();
              $XMLerr =new RJF_Error_Handler();
+             $XMLerr->display_notices();
             $logger->log($XMLerr->display_notices(), 'Warning');
         }
         $items = [];

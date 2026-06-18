@@ -8,22 +8,30 @@ class RJF_Data_Handler {
 
     }
 
-    public function fetch($path){
-        $source = $this->resolve_source($path);
+    public function fetch($config){
+
+       /*(if(is_array($config)){
+            $endpoint = $config["endpoint"];
+        }else{
+            $endpoint = $config ;
+        }
+*/
+
+       $source = $this->resolve_source($config);
         if(!$source) return null;
 
-        $result = $source->get($path);
+        $result = $source->get($config);
 
         if(!$result) return  null;
-        $type = $source->get_Type($path,$result["headers"]);
+        $type = $source->get_Type($config["endpoint"],$result["headers"]);
         $parser = $this->resolve_parser($type);
 
         return $parser ? $parser->parse($result["body"]):null;
     }
 
-    private function resolve_source($source){
+    private function resolve_source($settings){
         // detect url
-
+        $source  = $settings['endpoint'];
         if(filter_var($source, FILTER_VALIDATE_URL )){
             // remote url
 

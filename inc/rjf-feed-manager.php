@@ -11,6 +11,9 @@ class RJF_Feed_Manager {
         $this->config = wp_parse_args($config,[
             'type' => 'remote',
             'feeds' =>'',
+            'batch_size' => 50 ,
+            'endpoint' => '' ,
+            'auuth_token' => null
         ]);
     }
 
@@ -18,18 +21,32 @@ class RJF_Feed_Manager {
 
         $output = "";
         $jobBatch =[] ;
-        if($this->config['type'] ==='local'){
-            $output .= "<p>Local</p>";
-            $output .= $this->fetch_local_source($jobBatch);
-        }
-        ///Remote
-        else{
-            $output .= "<p>Remote </p>";
-            $output .= $this->fetch_remote_source($jobBatch);
+        switch($this->config['type']){
+
+            case "local":
+                $output .= "<p>Local</p>";
+                $output .= $this->fetch_local_source($jobBatch);
+                break;
+            case "remote":
+                $output .= "<p>Remote </p>";
+                $output .= $this->fetch_remote_source($jobBatch);
+                break;
+            case "api":
+                $output .= "<p>Remote API Sources</p>";
+                $output .= $this->fetch_api_source($jobBatch);
+                break;
+            default:
+                $output .= "<p>Local</p>";
+                $output .= $this->fetch_local_source($jobBatch);
+                break;
 
         }
 
+        // Batch sizes
 
+        $batch_size =  $this->config['batch_size'];
+
+        $jobBatch = array_splice($jobBatch, 0 , $batch_size);
         // Insert jobs
         if(!empty($jobBatch)){
             foreach($jobBatch as $jobs){
@@ -42,6 +59,19 @@ class RJF_Feed_Manager {
 
     }
 
+    private function fetch_api_source(&$batch){
+        $output="";
+        $handler = new RJF_Data_Handler();
+        $data = $handler->fetch($this->config);
+        $feed =$this->config["endpoint"] ?? 'unknown';
+        if(!empty($data)){
+            $batch[$feed] = $data;
+        }
+        else{
+            $output .= "<p>Feed {$feed} failed to process</p>" ;
+        }
+
+    }
     private function fetch_remote_source(&$batch){
         $output = "";
         if(empty($this->config['feeds']) ){
@@ -79,7 +109,10 @@ class RJF_Feed_Manager {
             if ($jobFile === '.' || $jobFile === '..') continue;
 
             $handler = new RJF_Data_Handler();
-            $data = $handler->fetch($directory_of_jobs.$jobFile);
+            $settings = array(
+                "endpoint" => $directory_of_jobs.$jobFile
+            ) ;
+            $data = $handler->fetch($settings);
 
 
             if(empty($data["Errors"])){
