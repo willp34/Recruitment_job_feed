@@ -40,35 +40,8 @@ class Xml_parser {
         $items = [];
 
         // store XML Vacancies in array rss?
-
-
         $items = $provider->XML_parser($xmlData);
-    /*
-        foreach($xmlData["xml"]->channel->item as $job){
 
-            $vacancy = $job->content->Vacancy;
-
-            $quid = $vacancy->Id;
-            // Build safe unique ID
-            if (empty($quid)) {
-                $quid = (string) $job->guid;
-            }
-
-            if (empty($quid)) {
-                $quid = (string) $job->link;
-            }
-            if(empty($vacancy)) break;
-            $items[] = [
-                'title' => esc_html($vacancy->Title),
-                'description' => esc_html($vacancy->Description),
-                'department' => (string) $vacancy->Department,
-                'industry' => (string) $vacancy->Industries,
-                'jobType' => (string) $vacancy->JobTypes,
-                'location' => (string) $vacancy->Location,
-                'salary' => (string) $vacancy->Salary,
-                'hashValue' => md5($quid)
-            ];
-        }*/
         //$XMLResults["Errors"] = "<p>puppy</p>";
         $XMLResults["data"] = $items;
         return $items;

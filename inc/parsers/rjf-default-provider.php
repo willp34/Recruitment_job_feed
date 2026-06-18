@@ -1,4 +1,3 @@
-
 <?php
 
     class RJF_Default_povider implements RJF_Provider_Interface {
