@@ -26,11 +26,19 @@ require_once __DIR__. '/inc/abstraction/rjf-remote-source.php';
 require_once __DIR__. '/inc/rjf-json-parser.php';
 require_once __DIR__. '/inc/rjf-xml-parser.php';
 
+//providers
+
+require_once __DIR__. '/inc/rjf-xml-parser.php';
+
 
 //insert functions
-
-
 require_once __DIR__. '/inc/rjf-job-inserter.php';
+
+//providers
+
+require_once __DIR__. '/inc/parsers/rjf-provider-interface.php';
+
+require_once __DIR__. '/inc/parsers/rjf-default-provider.php';
 
 // Data Handler
 

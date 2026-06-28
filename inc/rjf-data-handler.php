@@ -26,7 +26,8 @@ class RJF_Data_Handler {
         $type = $source->get_Type($config["endpoint"],$result["headers"]);
         $parser = $this->resolve_parser($type);
 
-        return $parser ? $parser->parse($result["body"]):null;
+        $Job_provider = $this->getProvider();
+        return $parser ? $parser->parse($result["body"], $Job_provider):null;
     }
 
     private function resolve_source($settings){
@@ -53,6 +54,20 @@ class RJF_Data_Handler {
             'xml' => new Xml_Parser(),
             default => null
         };
+    }
+    /*
+     * find provider
+     */
+
+    private function getProvider($provider="default"){
+
+        switch($provider){
+            case 'reed':
+                return "reed";
+            default:
+                return new RJF_Default_povider();
+        }
+
     }
 
 }
