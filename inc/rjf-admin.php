@@ -61,23 +61,30 @@ class RJF_Admin{
                     $api_endpoints = $_POST['feed_jobs'];
 
                     foreach($api_endpoints as $endpoint){
-                        $feedManager = new RJF_Feed_Manager([
+                        $feedManager = new RJF_Feed_Manager(
+                            new RJF_Data_Handler(),
+                            new Job_Inserter(),
+                            [
                             'type'  =>  'api' ,
                             'endpoint' => $endpoint,
-                        ]);
-                        $fetch = $feedManager->process_feed();
+                        ],
+
+                        );
+                        $results = $feedManager->process_feed();
+
                     }
 
                 }else{
-                        $feedManager = new RJF_Feed_Manager([
+                        $feedManager = new RJF_Feed_Manager(
+                            new RJF_Data_Handler(),
+                            new Job_Inserter(),
+                            [
                                 'type'  =>'local'
-                            ]);
-                        $fetch = $feedManager->process_feed();
+                            ]
+                        );
+                        $results = $feedManager->process_feed();
 
                 }
-
-
-
 
                 /* Fetch_url = sanitize_text_field($_POST['feed_url']);
 
@@ -87,8 +94,34 @@ class RJF_Admin{
                 $settings = get_option('rjf_settings', []);
 
                  */
+                $outputLog = "" ;
+                $errorLog = "";
+                echo "<div class='notice notice-success'> " ;
+                printf(
+                    '<p>Processed %d feeds.</p>',
+                    $results->get_feeds_processed()
+                );
 
-                echo "<div class='notice notice-success'><p>Feed tested</p> {$fetch} </div>";
+                printf(
+                    '<p>Inserted %d jobs.</p></div>',
+                    $results->get_jobs_inserted()
+                );
+
+                foreach ($results->get_errors() as $err) {
+                    foreach($err as $message)
+                    {
+                        $errorLog .= " <p>{$message} </p>" ;
+                    }
+
+                }
+
+                foreach($results->get_messages() as $message){
+                  $outputLog .= "<p> {$message} </p>";
+                }
+
+
+                echo "<div class='notice notice-error'>{$errorLog}</div>";
+                echo "<div class='notice notice-success'>{$outputLog} </div>";
             }
         }
         $settings = get_option('rjf_settings', []);

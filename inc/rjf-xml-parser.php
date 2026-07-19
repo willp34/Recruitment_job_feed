@@ -12,18 +12,18 @@ class Xml_parser {
 
         // Always clear after successful parse too
         if($xmlData["xml"] === false){
-            $this->xmlErrors_in_File($xmlData["errors"] );
+            $XMLerr = $this->xmlErrors_in_File($xmlData["errors"] );
 
             $logger = new RJF_Logger();
 
 
             //return '<p> Invalid XML - could not parse</p>';
-            $XMLerr =new RJF_Error_Handler();
+
              $logger->log($xmlData["errors"] , 'Error');
+            //var_dump();
 
-
-            $XMLResults["Error_msg"] =$XMLerr->display_notices();
-            $XMLResults["Errors"] = "Errors ";
+            $XMLResults["Error_msg"] = $XMLerr->display_notices();
+            $XMLResults["Errors"] = "Errors made";
             return $XMLResults;
 
 
@@ -33,16 +33,15 @@ class Xml_parser {
             $this->xmlErrors_in_File($xmlData["errors"]);
             // continue processing
             $logger = new RJF_Logger();
-             $XMLerr =new RJF_Error_Handler();
-             $XMLerr->display_notices();
+            $XMLerr =new RJF_Error_Handler();
+           // $XMLerr->display_notices();
+
             $logger->log($XMLerr->display_notices(), 'Warning');
         }
         $items = [];
 
         // store XML Vacancies in array rss?
         $items = $provider->XML_parser($xmlData);
-
-        //$XMLResults["Errors"] = "<p>puppy</p>";
         $XMLResults["data"] = $items;
         return $items;
     }
@@ -72,7 +71,10 @@ class Xml_parser {
         }
         $XMLerr =new RJF_Error_Handler();
         $XMLerr->store($error_messages);
+
+        return $XMLerr;
     }
+
 
 
 }

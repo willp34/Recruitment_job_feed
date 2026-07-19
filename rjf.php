@@ -54,6 +54,9 @@ require_once __DIR__. '/inc/rjf-error-handler.php';
 //Logger
 require_once __DIR__. '/inc/rjf-logger.php';
 
+require_once __DIR__. '/inc/rjf-results.php';
+
+
 
 if (!defined('ABSPATH')) exit;
 

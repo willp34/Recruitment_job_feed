@@ -10,12 +10,6 @@ class RJF_Data_Handler {
 
     public function fetch($config){
 
-       /*(if(is_array($config)){
-            $endpoint = $config["endpoint"];
-        }else{
-            $endpoint = $config ;
-        }
-*/
 
        $source = $this->resolve_source($config);
         if(!$source) return null;

@@ -8,21 +8,24 @@ class RJF_Error_Handler {
 
     public function display_notices(){
 
+        $display  = "";
         $errors = get_transient('job_feed_storage');
-        if (!$errors) return;
-
+        if (!$errors) return ;
+          //print_r($errors);
 
         // Optional: delete after showing once
-        delete_transient('job_feed_storage');
+        //delete_transient('job_feed_storage');
 
-        echo "<div class='notice notice-error '>";
-        echo "<p><strong>Job Feed Error:</strong> Invalid XML detected.</p>";
+        $display .= "<div class='notice notice-error '>";
+        $display .= "<p><strong>Job Feed Error:</strong> Invalid XML detected.</p>";
 
 
         foreach ($errors as $error) {
-            echo "<p >" . esc_html($error) . "</p>";
+            $display .= "<p >" . esc_html($error) . "</p>";
         }
 
-        echo "</div>" ;
+        $display .= "</div>" ;
+        $display = get_transient('job_feed_storage');
+        return $display;
     }
 }
