@@ -1,6 +1,6 @@
 <?php
 
-    class RJF_Default_povider implements RJF_Provider_Interface {
+    class RJF_Default_provider implements RJF_Provider_Interface {
 
         public function XML_parser($xmlData){
 

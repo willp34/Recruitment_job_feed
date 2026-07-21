@@ -59,7 +59,7 @@ class RJF_Data_Handler {
             case 'reed':
                 return "reed";
             default:
-                return new RJF_Default_povider();
+                return new RJF_Default_provider();
         }
 
     }

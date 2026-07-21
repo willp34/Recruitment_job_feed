@@ -1,0 +1,222 @@
+[
+  {
+    "guid": "90000",
+    "link": "https://example.com/job/90000",
+    "title": "QHWooZsPLuSkPnZzkprrDLLEq",
+    "updated": "2024-01-01 12:00:00",
+    "content": {
+      "Vacancy": {
+        "ApplicationUrl": "https://example.com/apply/90000",
+        "BenefitInfoList": [],
+        "ClosingDate": "2024-02-23 17:00:00",
+        "Department": "Finance",
+        "Description": "aGCQmclUcKPtYSNVJRwEoPoAbSmWyUdA mhJlKeG YSSqeKNiEbpQIHnfixEurPStFLgxPcaPcebkfxkdSOsLGugefxaPgzqPAa DYLGpxPNYjGyKmujonZL",
+        "ExpiryDate": "2024-03-1 17:00:00",
+        "Id": "90000",
+        "Industries": "Retail",
+        "JobTypes": "Part Time",
+        "Location": "Manchester, UK",
+        "Salary": "\u00a383848",
+        "Title": "iuwYpPMwuxYLXev oWHy"
+      }
+    }
+  },
+  {
+    "guid": "90001",
+    "link": "https://example.com/job/90001",
+    "title": "pMhFruQJdRDcWhkmniYlMvVBV",
+    "updated": "2024-01-01 12:00:00",
+    "content": {
+      "Vacancy": {
+        "ApplicationUrl": "https://example.com/apply/90001",
+        "BenefitInfoList": [],
+        "ClosingDate": "2024-02-25 17:00:00",
+        "Department": "Marketing",
+        "Description": "qkrMECXsVcPAXeGpyVshOEaJyPxTPOEdsxUVzDixl nMULvLcQNSqluiaGzfRrmICGLhaATfGtldeveltsuUVeISNmBvgGtQvZZcwHZTpMiFEXqCMjoSyhbJ",
+        "ExpiryDate": "2024-03-1 17:00:00",
+        "Id": "90001",
+        "Industries": "Retail",
+        "JobTypes": "Full Time",
+        "Location": "Remote",
+        "Salary": "\u00a388243",
+        "Title": "VURTNyhbfcPnvUycEVuG"
+      }
+    }
+  },
+  {
+    "guid": "90002",
+    "link": "https://example.com/job/90002",
+    "title": "QobpkyqexBIwjbWOucWubRzFg",
+    "updated": "2024-01-01 12:00:00",
+    "content": {
+      "Vacancy": {
+        "ApplicationUrl": "https://example.com/apply/90002",
+        "BenefitInfoList": [],
+        "ClosingDate": "2024-02-24 17:00:00",
+        "Department": "IT",
+        "Description": "FBBjhCHmKrJcQTIPjsYPlVfbXodewzXzffGnpqitRSAlTVtJcbFBoImBvMTJXhthPSFwoVgMAVKfRysmAA JtCnXKgNjvjibgqdFJ cSyZmoRmJMDxzRhuOB",
+        "ExpiryDate": "2024-03-14 17:00:00",
+        "Id": "90002",
+        "Industries": "Tech",
+        "JobTypes": "Contract",
+        "Location": "Remote",
+        "Salary": "\u00a353037",
+        "Title": "gBGjUzfFxJhSKhIbgfCb"
+      }
+    }
+  },
+  {
+    "guid": "90003",
+    "link": "https://example.com/job/90003",
+    "title": "iHqzpKLnlakiyoYsAnKTWtLdM",
+    "updated": "2024-01-01 12:00:00",
+    "content": {
+      "Vacancy": {
+        "ApplicationUrl": "https://example.com/apply/90003",
+        "BenefitInfoList": [],
+        "ClosingDate": "2024-02-25 17:00:00",
+        "Department": "IT",
+        "Description": "JqHcJcMlNoIeVMLMHDeBOXSSaksIcjsbLhsabqSrESHVRtCWmNdqjMSWLgaNgfNmxwvwDizwQIviMivbsQuEVsihNAXh RFGUHWycfIOyHQnVmOjzNopZNJb",
+        "ExpiryDate": "2024-03-22 17:00:00",
+        "Id": "90003",
+        "Industries": "Healthcare",
+        "JobTypes": "Full Time",
+        "Location": "London, UK",
+        "Salary": "\u00a365351",
+        "Title": "gIcYELaTfaG kvHYjnUY"
+      }
+    }
+  },
+  {
+    "guid": "90004",
+    "link": "https://example.com/job/90004",
+    "title": "PQjsHXRWTGesfwwTiBnlnCNpV",
+    "updated": "2024-01-01 12:00:00",
+    "content": {
+      "Vacancy": {
+        "ApplicationUrl": "https://example.com/apply/90004",
+        "BenefitInfoList": [],
+        "ClosingDate": "2024-02-27 17:00:00",
+        "Department": "Marketing",
+        "Description": "xbkCKtvsFHNNFcFEyTVFYGmWQxAkKSz ngk MWarajrDjFwkvcUGAOSOpXSaXXgKoriGKoixXORTkNlTvTUbvZVMKMwQaqLLQVmEfLNyBBCnoagJlkkJiWgZ",
+        "ExpiryDate": "2024-03-3 17:00:00",
+        "Id": "90004",
+        "Industries": "Tech",
+        "JobTypes": "Full Time",
+        "Location": "Remote",
+        "Salary": "\u00a366181",
+        "Title": "jFjcoBCoRwDYzFVLGSNB"
+      }
+    }
+  },
+  {
+    "guid": "90005",
+    "link": "https://example.com/job/90005",
+    "title": "XNMzgaRklkSvXsbEpPLwxUcY",
+    "updated": "2024-01-01 12:00:00",
+    "content": {
+      "Vacancy": {
+        "ApplicationUrl": "https://example.com/apply/90005",
+        "BenefitInfoList": [],
+        "ClosingDate": "2024-02-21 17:00:00",
+        "Department": "Finance",
+        "Description": "CAdoHPeUGBiYrDMpyUlCAPVEMXHwnxDyyGBaxRYsvj yKzFiHOEB ckrQghTNClAanlQJjVyfXXUAzMLXDvkpBzQeGqlqOHgPhhvTWCMVjFYHeIhpLqZdSJF",
+        "ExpiryDate": "2024-03-19 17:00:00",
+        "Id": "90005",
+        "Industries": "Retail",
+        "JobTypes": "Full Time",
+        "Location": "Remote",
+        "Salary": "\u00a388257",
+        "Title": "jOxkyQzwwogdgrFQqZqm"
+      }
+    }
+  },
+  {
+    "guid": "90006",
+    "link": "https://example.com/job/90006",
+    "title": "SDUFImxILmgljrfRnJjYsWnIl",
+    "updated": "2024-01-01 12:00:00",
+    "content": {
+      "Vacancy": {
+        "ApplicationUrl": "https://example.com/apply/90006",
+        "BenefitInfoList": [],
+        "ClosingDate": "2024-02-27 17:00:00",
+        "Department": "Marketing",
+        "Description": "nsAsuHGifJDjHqnyeiGsUsLfysIJnNhwyAD TepjflkaXkSP pMEdvLBMwyKwENyWsFnuajbQVfgXKZIVWziQPkDkLWrgkkBWzSganrDxbLoMkdqKCpDpD u",
+        "ExpiryDate": "2024-03-15 17:00:00",
+        "Id": "90006",
+        "Industries": "Tech",
+        "JobTypes": "Full Time",
+        "Location": "Manchester, UK",
+        "Salary": "\u00a349257",
+        "Title": "JaRBDvvjaVDDCHwicYLv"
+      }
+    }
+  },
+  {
+    "guid": "90007",
+    "link": "https://example.com/job/90007",
+    "title": "FRtOqdHjghLFIUyzzAYnCKzxw",
+    "updated": "2024-01-01 12:00:00",
+    "content": {
+      "Vacancy": {
+        "ApplicationUrl": "https://example.com/apply/90007",
+        "BenefitInfoList": [],
+        "ClosingDate": "2024-02-14 17:00:00",
+        "Department": "HR",
+        "Description": "iZQkRxJSkKrMsdqkkMwuAxgwIoVCuVhzKjfICcwgZkMCckwOqeKIwYk GkZlmUcENmtVzlwaAckZPPdNaKhdeZtvDCeuQHRUhocXosEaHnFtsmOVsIwMvGEN",
+        "ExpiryDate": "2024-03-25 17:00:00",
+        "Id": "90007",
+        "Industries": "Tech",
+        "JobTypes": "Part Time",
+        "Location": "Manchester, UK",
+        "Salary": "\u00a350341",
+        "Title": "LkmLJKkHNReyOYwLdotB"
+      }
+    }
+  },
+  {
+    "guid": "90008",
+    "link": "https://example.com/job/90008",
+    "title": "rzxcjzbSDfHauYGIYBULnEuZF",
+    "updated": "2024-01-01 12:00:00",
+    "content": {
+      "Vacancy": {
+        "ApplicationUrl": "https://example.com/apply/90008",
+        "BenefitInfoList": [],
+        "ClosingDate": "2024-02-24 17:00:00",
+        "Department": "HR",
+        "Description": "MbkwtvpTwmCgYXKHsTRo ECQKiwVrpxHvqyBzlpWytrNoAnS axByHLVHcaFLJRAjpvhfjcxeUOfPZroHRIEGotihKRFQjJclfUtCPRUvqybgfBmz YXhjME",
+        "ExpiryDate": "2024-03-26 17:00:00",
+        "Id": "90008",
+        "Industries": "Tech",
+        "JobTypes": "Part Time",
+        "Location": "London, UK",
+        "Salary": "\u00a324767",
+        "Title": "RDAOZIFNsyjFMA BCRDM"
+      }
+    }
+  },
+  {
+    "guid": "90009",
+    "link": "https://example.com/job/90009",
+    "title": "lVHBRXcRWXEtCjDHCCgGbPPRn",
+    "updated": "2024-01-01 12:00:00",
+    "content": {
+      "Vacancy": {
+        "ApplicationUrl": "https://example.com/apply/90009",
+        "BenefitInfoList": [],
+        "ClosingDate": "2024-02-12 17:00:00",
+        "Department": "IT",
+        "Description": "nquqdzlblXteMFeej oJXpMzRlChZCKmpGapkIiSGDRLgYmENKTcsGmvBpkfYEWWtGZGSvhcvlMUTMmxthhvNeaPzmWgIpRNpxuuHRWKikErSp AtTLnAOBd",
+        "ExpiryDate": "2024-03-2 17:00:00",
+        "Id": "90009",
+        "Industries": "Tech",
+        "JobTypes": "Part Time",
+        "Location": "Manchester, UK",
+        "Salary": "\u00a345081",
+        "Title": "CmmQqwzBgTWXJFksnlvf"
+      }
+    }
+  }
+]

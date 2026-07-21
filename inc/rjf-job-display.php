@@ -95,7 +95,7 @@ class RJF_Job_Display {
      * Render single Job
      *
      */
-    function rjf_get_single_job() {
+    public function rjf_get_single_job() {
 
         $job_id = intval($_POST['job_id']);
 

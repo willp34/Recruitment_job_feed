@@ -4,13 +4,17 @@ class RJF_Feed_Manager {
     protected $config ;
     protected $handler;
     protected $inserter;
+
+    protected $resultLog;
     public function  __construct(RJF_Data_Handler $handler,
                                  Job_Inserter $inserter,
+                                 RJF_Results $results,
                                  array $config =[]
                                  ){
 
         $this->handler = $handler;
         $this->inserter = $inserter;
+        $this->resultLog = $results;
         $this->config = wp_parse_args($config,[
             'type' => 'remote',
             'feeds' =>'',
@@ -25,7 +29,6 @@ class RJF_Feed_Manager {
     {
 
         $batch =[] ;
-        $results = new RJF_Results();
 
         $method = match ($this->config['type']) {
         'remote' => 'fetch_remote_source',
@@ -33,32 +36,34 @@ class RJF_Feed_Manager {
         default  => 'fetch_local_source',
         };
 
-        $this->$method($batch, $results);
+        $this->$method($batch, $this->resultLog );
        // $jobBatch = array_splice($jobBatch, 0 , $batch_size);
 
         // Insert jobs
         foreach (array_chunk($batch,$this->config['batch_size'] , true) as $chunk) {
             foreach ($chunk as $jobs) {
-                $this->inserter->insert($jobs);
+                //var_dump($jobs);
+                if($jobs !==null){
+                     $this->inserter->insert($jobs);
+                }
+
             }
         }
 
-        return $results;
-
+        return $this->resultLog ;
     }
 
-    private function fetch_api_source(&$batch, $results): RJF_Results
+    private function fetch_api_source(&$batch): RJF_Results
     {
         $feed = $this->config['endpoint'] ?: 'API';
         $this->processSource(
             $feed,
             $this->config,
-            $batch,
-            $results
+            $batch
         );
-        return $results;
+        return $this->resultLog ;
     }
-    private function fetch_remote_source(&$batch, $results) :RJF_Results
+    private function fetch_remote_source(&$batch) :RJF_Results
     {
         $feeds = preg_split('/\r\n|\r|\n/', trim($this->config['feeds'] ));
         foreach($feeds as $feed){
@@ -67,12 +72,12 @@ class RJF_Feed_Manager {
                 continue;
             }
 
-            $this->processSource($feed, $feed, $batch, $results);
+            $this->processSource($feed, $feed, $batch);
         }
-        return $results;
+        return $this->resultLog ;
     }
 
-    private function fetch_local_source(&$batch,$results):RJF_Results
+    private function fetch_local_source(&$batch):RJF_Results
     {
         // get directory you to lopp through with scandir
 
@@ -93,24 +98,28 @@ class RJF_Feed_Manager {
             $this->processSource(
                 $file,
                 $settings,
-                $batch,
-                $results
+                $batch
             );
         }
-        return $results;
+        return $this->resultLog ;
     }
 
-    private function processSource($identifier, $request, array &$batch,  RJF_Results $results): void{
+    private function processSource($identifier, $request, array &$batch): void{
+
+
         $data = $this->handler->fetch($request);
 
+
+        $this->resultLog->feed_processed();
         if(!empty($data["Errors"])){
-           $results->add_error($data["Error_msg"]);
+            $this->resultLog->add_error($data["Error_msg"]);
+            $this->resultLog->add_message("Feed {$identifier} processed with <strong>Errors !!!</strong>");
            return;
         }
 
         $batch[$identifier] = $data;
-        $results->feed_processed();
-        $results->add_message("Feed {$identifier} processed");
+
+        $this->resultLog->add_message("Feed {$identifier} processed");
 
     }
 }
