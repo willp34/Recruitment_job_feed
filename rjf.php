@@ -75,9 +75,43 @@ class recruitment_job_feed {
 
         // initialise on page load
         add_action('init', [$this,'jxf_register_jobs_cpt']);
-
+        add_action('init', [$this, 'register_taxonomies']);
         // Register shortcode and css
         new RJF_Job_Display();
+
+    }
+
+
+    public function register_taxonomies(){
+
+
+        register_taxonomy('job_location', 'job', [
+            'label' => 'Location',
+            'public' => true,
+            'hierarchical' => true,
+            'show_in_rest' => true,
+        ]);
+
+        register_taxonomy('job_type', 'job', [
+            'label' => 'Job Type',
+            'public' => true,
+            'hierarchical' => true,
+            'show_in_rest' => true,
+        ]);
+
+        register_taxonomy('job_industry', 'job', [
+            'label' => 'Industry',
+            'public' => true,
+            'hierarchical' => true,
+            'show_in_rest' => true,
+        ]);
+
+        register_taxonomy('job_department', 'job', [
+            'label' => 'Department',
+            'public' => true,
+            'hierarchical' => true,
+            'show_in_rest' => true,
+        ]);
 
     }
 

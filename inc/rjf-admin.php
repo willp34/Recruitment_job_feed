@@ -94,24 +94,31 @@ class RJF_Admin{
         );
 
         printf(
-            '<p>Inserted %d jobs.</p></div>',
+            '<p>Inserted %d jobs.</p>',
             $results->get_jobs_inserted()
         );
+        printf(
+            '<p>Duplicated %d jobs.</p></div>',
+            $results->get_jobs_skipped()
+        );
 
-        foreach ($results->get_errors() as $err) {
-            foreach($err as $message)
-            {
-                $errorLog .= " <p>{$message} </p>" ;
+            foreach ($results->get_errors() as $err) {
+                foreach($err as $message)
+                {
+                    $errorLog .= " <p>{$message} </p>" ;
+                }
             }
 
-        }
+
 
         foreach($results->get_messages() as $message){
             $outputLog .= "<p> {$message} </p>";
         }
 
 
+        if($results->get_errors() !=null){
         echo "<div class='notice notice-error'>{$errorLog}</div>";
+        }
         echo "<div class='notice notice-success'>{$outputLog} </div>";
     }
 

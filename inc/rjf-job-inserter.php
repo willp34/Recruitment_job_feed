@@ -8,9 +8,38 @@
 
         public function register_taxonomies(){
 
+
+                register_taxonomy('job_location', 'job', [
+                    'label' => 'Location',
+                    'public' => true,
+                    'hierarchical' => true,
+                    'show_in_rest' => true,
+                ]);
+
+                register_taxonomy('job_type', 'job', [
+                    'label' => 'Job Type',
+                    'public' => true,
+                    'hierarchical' => true,
+                    'show_in_rest' => true,
+                ]);
+
+                register_taxonomy('job_industry', 'job', [
+                    'label' => 'Industry',
+                    'public' => true,
+                    'hierarchical' => true,
+                    'show_in_rest' => true,
+                ]);
+
+                register_taxonomy('job_department', 'job', [
+                    'label' => 'Department',
+                    'public' => true,
+                    'hierarchical' => true,
+                    'show_in_rest' => true,
+                ]);
+
         }
 
-        public function insert($jobs){
+        public function insert($jobs, RJF_Results $StatsLog){
 
             foreach($jobs as $job){
                 if(empty($job["hashValue"])) continue;
@@ -18,12 +47,16 @@
                 $existing = $this->find_existing($job["hashValue"]);
 
                 if($existing){
+
+
+                    $StatsLog->job_skipped();
                     continue;
-                   // echo "<p>Duplicate</P>";
+
                 }
 
                 try{
                     $this->create($job);
+                    $StatsLog->job_inserted();
                 }
                 catch (Exception $e) {
                     $logger = new RJF_Logger();
@@ -69,30 +102,6 @@
                     $this->assign_taxonomy($post_id, $industry, 'job_industry');
                     $this->assign_taxonomy($post_id, $department, 'job_department');
 
-                /*
-                    $raw_terms = [$industry, $jobType, $location];
-
-                    $terms = [];
-
-                    foreach ($raw_terms as $term) {
-
-                        $term = trim($term);
-
-                        if ($term === '') {
-                            continue;
-                        }
-
-                        // ensure term exists
-                        if (!term_exists($term, 'job_categories')) {
-                            wp_insert_term($term, 'job_categories');
-                        }
-
-                        $terms[] = $term;
-                    }
-
-                    if (!empty($terms)) {
-                        wp_set_object_terms($post_id, $terms, 'job_categories');
-                    } */
 
         }
         private function assign_taxonomy($post_id, $term, $taxonomy) {

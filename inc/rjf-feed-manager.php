@@ -44,7 +44,7 @@ class RJF_Feed_Manager {
             foreach ($chunk as $jobs) {
                 //var_dump($jobs);
                 if($jobs !==null){
-                     $this->inserter->insert($jobs);
+                     $this->inserter->insert($jobs, $this->resultLog );
                 }
 
             }
