@@ -13,15 +13,24 @@ class RJF_Data_Handler {
 
        $source = $this->resolve_source($config);
         if(!$source) return null;
-
         $result = $source->get($config);
-
         if(!$result) return  null;
-        $type = $source->get_Type($config["endpoint"],$result["headers"]);
+
+        $type = $source->get_Type($config["endpoint"],
+        $result["headers"]);
         $parser = $this->resolve_parser($type);
 
         $Job_provider = $this->getProvider();
-        return $parser ? $parser->parse($result["body"], $Job_provider):null;
+
+        //Add custom error handler
+        $errorHandler = new RJF_Error_Handler();
+        $errorHandler->register();
+        $data = $parser ? $parser->parse($result["body"], $Job_provider):null;
+
+        return  [
+            'data'   => $data,
+            'Errors' => $errorHandler->get_errors(),
+        ];
     }
 
     private function resolve_source($settings){

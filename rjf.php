@@ -56,12 +56,25 @@ require_once __DIR__. '/inc/rjf-logger.php';
 
 require_once __DIR__. '/inc/rjf-results.php';
 
+// wpforms
+
+require_once __DIR__. '/inc/wpforms/rjf-applicationForm.php';
+
+
+//Applicants / jobs
+require_once __DIR__. '/inc/wpforms/rjf-admin-applications.php';
+require_once __DIR__. '/inc/wpforms/rjf-application-manager.php';
+require_once __DIR__. '/inc/wpforms/rjf-application-list-table.php';
 
 
 if (!defined('ABSPATH')) exit;
 
 
 class recruitment_job_feed {
+
+
+    private RJF_Application_Form $applicationForm;
+
     public function __construct(){
         //Activate plug-in
 
@@ -78,6 +91,8 @@ class recruitment_job_feed {
         add_action('init', [$this, 'register_taxonomies']);
         // Register shortcode and css
         new RJF_Job_Display();
+
+         $this->applicationForm = new RJF_Application_Form();
 
     }
 
@@ -145,6 +160,17 @@ class recruitment_job_feed {
             'has_archive' => true,
             'rewrite' => ['slug' => 'jobs'],
             'supports' => ['title' , 'editor', 'custom-fields'],
+        ]);
+
+        $this->rjf_register_application_pt();
+    }
+
+    private function rjf_register_application_pt(){
+        register_post_type('applicant', [
+            'label' => 'Applicants',
+            'public' => false,
+            'show_ui' => true,
+            'supports' => ['title', 'custom-fields']
         ]);
     }
 

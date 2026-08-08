@@ -17,6 +17,17 @@ class RJF_Admin{
             'job-feed-settings',
             [$this, 'render_settings_page']
         ) ;
+
+        add_submenu_page(
+            'job-feed-settings',
+            'Applications',
+            'Applications',
+            'manage_options',
+            'job-feed-applications',
+            function () {
+                (new RJF_Admin_Applications())->render();
+            }
+        );
     }
 
 
@@ -103,10 +114,17 @@ class RJF_Admin{
         );
 
             foreach ($results->get_errors() as $err) {
-                foreach($err as $message)
-                {
-                    $errorLog .= " <p>{$message} </p>" ;
+
+                if(!empty($err)){
+                    $errorLog .= "<div class='notice notice-error'>";
+                    foreach($err as $message)
+                    {
+                        $errorLog .= " <p>{$message} </p>" ;
+                    }
+                    $errorLog .= " </div>" ;
+
                 }
+
             }
 
 
@@ -117,8 +135,12 @@ class RJF_Admin{
 
 
         if($results->get_errors() !=null){
-        echo "<div class='notice notice-error'>{$errorLog}</div>";
+
+
+            echo "{$errorLog}";
+
         }
+
         echo "<div class='notice notice-success'>{$outputLog} </div>";
     }
 

@@ -72,6 +72,7 @@ class Xml_parser {
         $XMLerr =new RJF_Error_Handler();
         $XMLerr->store($error_messages);
 
+
         return $XMLerr;
     }
 

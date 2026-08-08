@@ -107,11 +107,26 @@ class RJF_Feed_Manager {
     private function processSource($identifier, $request, array &$batch): void{
 
 
-        $data = $this->handler->fetch($request);
+        $fetchData =$this->handler->fetch($request);
+        $data = $fetchData['data'];
 
-
+      //  print_r($fetchData);
         $this->resultLog->feed_processed();
-        if(!empty($data["Errors"])){
+
+        if(!empty($fetchData["Errors"])){
+
+            foreach($fetchData["Errors"] as $wrnings){
+
+                $msg="";
+                foreach($wrnings as $item => $value){
+                    $msg .= "<p>{$item } : {$value}</p>" ;
+                }
+
+                $this->resultLog->add_error(["message"=>$msg]);
+            }
+
+        }
+        if(!empty($data["Errors"])  || !empty( $fetchData["Errors"])){
             $this->resultLog->add_error($data["Error_msg"]);
             $this->resultLog->add_message("Feed {$identifier} processed with <strong>Errors !!!</strong>");
            return;
